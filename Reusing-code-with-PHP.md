@@ -83,7 +83,7 @@ Here is an example using the query string.
 $vars_to_pass_to_page= array('page'=>'process_request_form.php','email' => "$email", 'Name' => "$name");
 $v=implode('<:>',$vars_to_pass_to_page);
 $v_ser=serialize($v);
-$v_64=base64_encode($v_64);
+$v_64=base64_encode($v_ser);
 ```
 
 Then reverse the process when the page receives the request.
@@ -92,8 +92,7 @@ Then reverse the process when the page receives the request.
 $d=unserialize(base64_decode($_SERVER['QUERY_STRING']));
 $vars_array_received=explode('<:>'.$d);
 ```
-
-
+Your code can now use the array of variables to assemble content for the page to be displayed.
 
 
 
