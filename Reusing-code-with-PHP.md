@@ -50,8 +50,8 @@ Other html<br>
 <?=$footer?>
 </body></html>
 ```
-That's not a bad way to go but even better, is to call everything from the same page every time. There are few ways to pass information around. When you're relying on PHP code to do the work typically leveraging GET and POST variables.
-###>  Passing variables in clear text, especially in the URL, is not a good idea.  But to demonstrate the activity clearly we will for the first example.
+That's not a bad way to go. I still use it often in shorter scripts to include a list of functions. But even better, and more common in the web, is to process everything from the same page. When you're relying on PHP code to do the work, you may be leveraging GET and POST variables.
+###>  Passing variables in clear text, especially in the URL, is not a good idea.  But to demonstrate this activity clearly we will for the first example.
 
 ```
 <?php  
@@ -71,17 +71,19 @@ echo $content;
 ?>
 ```
 When someone access your site "http://mydomain.org/?page=about", they're loading the index.php with the about.php content.
+There are several ways to make this more secure.  One, use an array of values to manage pages, rather than the page name. 
+$page_array=array('3j40021' => 'about.php');  The page=3j40021, wouldn't be clear to anyone reading it, and they would never see the name of about.php.
 
-More secure ways to go about this would be encoding/decoding and the use reversible encryption to protect the information passed in the URI.
+Another way, would be leveraging encoding/decoding and the use reversible encryption to protect the information passed in the URI. Crypt and decrypt gets a little involved with cert generation, so I'll try to cover it in the future.
 
-It isn't even necessary to use ?var=value,v3=value3 and identify GET vars.  
+But you cat even avoid exposing the variable ?page=value&v3=value3 and identify GET vars.  
 
 PHP identifies information after ? as the QUERY_STRING, $_SERVER['QUERY_STRING'].
 Here is an example using the query string.
 
 ```
-$vars_to_pass_to_page= array('page'=>'process_request_form.php','email' => "$email", 'Name' => "$name");
-$v=implode('<:>',$vars_to_pass_to_page);
+$vars_to_pass= array('page'=>'process_request_form.php','email' => "$email", 'Name' => "$name");
+$v=implode('<:>',$vars_to_pass);
 $v_ser=serialize($v);
 $v_64=base64_encode($v_ser);
 ```
