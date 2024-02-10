@@ -9,7 +9,7 @@ An older way that was once popular, was to include a file with static content, f
 Our quick example of this method will use default_info.php.  This file is included from each file served by the web server.
 
 ```
-<? // Our default info (default_info.php) this will page is called from each page file.
+<?php // Our default info (default_info.php) this will page is called from each page file.
 $nav_links = array('Home', => '/', 'About' => '/about.php', 'Wiki'=> '/wiki.php');
 $contact_info = array(
     'st_addr' => '123 Third Rock Dr.',
@@ -38,7 +38,7 @@ foreach($nav_links as $k => $v){
 }
 $footer.='</tr></table></div>';
 ?>
-
+```
 ```
 <?PHP ###>  This index page would call the default_info.php file
 $page_title='Home';  // defining this prior to including default so the $page_title variable is defined and part of the header content.
@@ -50,16 +50,16 @@ Other html<br>
 <?=$footer?>
 </body></html>
 ```
-
-
-It's not a bad way to go.  In some cases almost necessary.
-
-Better is to call everythng from the same page everytime. There areseveral ways one can accomplish this. With PHP we're typically going to leverage GET variables.
-###>  Passing variables in clear text is often not a great idea.  But to see it clearly we will for the first example.
+That's not a bad way to go but even better, is to call everything from the same page every time. There are few ways to pass information around. When you're relying on PHP code to do the work typically leveraging GET and POST variables.
+###>  Passing variables in clear text, especially in the URL, is not a good idea.  But to demonstrate the activity clearly we will for the first example.
 
 ```
-<? ###>  (index.php) this page is the only page directly referenced by a browser.
-###>   This page would process every request and display different information based on information passed through the URL. Contain or include all the formatting, static information. Use conditionals for various actions, i.e., different browsers, etc.
+<?php  
+###>  (index.php) this page is the only page directly served to a browser.
+###>   It processes all requests displaying different information based on information passed to it. 
+###>  It will Contain or include formatting, static information, access management, etc. 
+###>  This is often a good way to provide different content to different browser types
+###>  
 
 if(isset($_GET['page'])){
 	$page=$_GET['page'].'.php';
@@ -67,7 +67,7 @@ if(isset($_GET['page'])){
 	$page='index.php';
 }
 include($page);  // this page contains the unique information
-
+echo $content;
 ?>
 ```
 When someone access you site "http://mydomain.org/?page=about", they end up looking at the index.php and the about.php content.
@@ -78,13 +78,16 @@ It isn't even necessary to use ?var=value,v3=value3 and identify GET vars.
 
 PHP identifies information after ? as the QUERY_STRING, $_SERVER['QUERY_STRING'].
 Here is an example using the query string.
+
 ```
 $vars_to_pass_to_page= array('page'=>'process_request_form.php','email' => "$email", 'Name' => "$name");
 $v=implode('<:>',$vars_to_pass_to_page);
 $v_ser=serialize($v);
 $v_64=base64_encode($v_64);
 ```
+
 Then reverse the process when the page receives the request.
+
 ```
 $d=unserialize(base64_decode($_SERVER['QUERY_STRING']));
 $vars_array_received=explode('<:>'.$d);
