@@ -70,7 +70,7 @@ include($page);  // this page contains the unique information
 echo $content;
 ?>
 ```
-When someone access you site "http://mydomain.org/?page=about", they end up looking at the index.php and the about.php content.
+When someone access your site "http://mydomain.org/?page=about", they're loading the index.php with the about.php content.
 
 More secure ways to go about this would be encoding/decoding and the use reversible encryption to protect the information passed in the URI.
 
